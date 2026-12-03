@@ -57,7 +57,11 @@
     </div>
 
     <a class="btn" id="ios-btn" href="https://apps.apple.com/de/app/id6833911072" onclick="return openIOS()">Im App Store laden</a>
-    <a class="btn alt" id="android-btn" href="mailto:aurorealis.apps@gmail.com?subject=Kopfkiste%20Android%20testen">Android: Bald im Play Store. Jetzt testen?</a>
+    <a class="btn alt" id="android-btn" href="mailto:aurorealis.apps@gmail.com?subject=Kopfkiste%20Android%20Warteliste&amp;body=Bitte%20sag%20mir%20Bescheid%2C%20sobald%20Kopfkiste%20im%20Play%20Store%20ist.">Android: Sag mir Bescheid</a>
+    <div id="android-info" class="hint hidden">
+      <strong>Android kommt in wenigen Tagen.</strong> Kopfkiste wartet gerade auf die Freigabe von Google.
+      Tipp auf den Knopf oben und schick die Mail ab, dann sagen wir dir einmal Bescheid, sobald sie im Play Store ist.
+    </div>
 
     <p class="small">
       Fragen? Schreib uns an <a href="mailto:aurorealis.apps@gmail.com">aurorealis.apps@gmail.com</a><br>
@@ -66,7 +70,12 @@
   </div>
 
   <script>
+    // Sobald Google Kopfkiste freigibt: PLAY_LIVE auf true setzen. Dann landen Android-Handys automatisch im Play Store.
+    var PLAY_LIVE = false;
     var APP_STORE_ID = '6833911072';
+    var PLAY_ID = 'com.raoulstamm.kopfkiste';
+    var PLAY_HTTPS = 'https://play.google.com/store/apps/details?id=' + PLAY_ID;
+    var PLAY_INTENT = 'intent://details?id=' + PLAY_ID + '#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=' + encodeURIComponent(PLAY_HTTPS) + ';end';
     var ua = navigator.userAgent || '';
     var isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
     var isAndroid = /android/i.test(ua);
@@ -81,7 +90,19 @@
       return false;
     }
 
-    if (isIOS) document.getElementById('android-btn').classList.add('hidden');
+    var androidBtn = document.getElementById('android-btn');
+    if (PLAY_LIVE) {
+      androidBtn.textContent = 'Im Play Store laden';
+      androidBtn.href = PLAY_HTTPS;
+      androidBtn.onclick = function () { if (isAndroid) { window.location.href = PLAY_INTENT; return false; } return true; };
+    }
+    if (isIOS) androidBtn.classList.add('hidden');
+    if (isAndroid) {
+      document.getElementById('ios-btn').classList.add('hidden');
+      androidBtn.classList.remove('alt');
+      if (!PLAY_LIVE) document.getElementById('android-info').classList.remove('hidden');
+      else if (!isInApp) setTimeout(function () { window.location.href = PLAY_INTENT; }, 350);
+    }
     if (isInApp) document.getElementById('inapp-hint').classList.remove('hidden');
     if (!isInApp && isIOS) setTimeout(openIOS, 350);
   </script>
