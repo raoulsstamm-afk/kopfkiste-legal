@@ -54,6 +54,7 @@
       <strong>Hinweis:</strong> Du bist gerade in einem In-App-Browser.
       Falls der Knopf nicht klappt: tippe oben rechts auf die drei Punkte
       und wähle <strong>„Im Browser öffnen"</strong>.
+      <a class="btn alt" id="safari-btn" href="#" style="margin-top:12px">In Safari öffnen</a>
     </div>
 
     <a class="btn" id="ios-btn" href="https://apps.apple.com/de/app/id6833911072" onclick="return openIOS()">Im App Store laden</a>
@@ -104,6 +105,10 @@
       else if (!isInApp) setTimeout(function () { window.location.href = PLAY_INTENT; }, 350);
     }
     if (isInApp) document.getElementById('inapp-hint').classList.remove('hidden');
+    // Versuch, aus TikTok/Instagram direkt in Safari zu springen (iOS 17+). Klappt nicht in jeder App.
+    var safariBtn = document.getElementById('safari-btn');
+    if (isIOS && isInApp) safariBtn.href = 'x-safari-' + window.location.href;
+    else safariBtn.classList.add('hidden');
     if (!isInApp && isIOS) setTimeout(openIOS, 350);
   </script>
 </body>
