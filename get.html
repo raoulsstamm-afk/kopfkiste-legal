@@ -52,8 +52,8 @@
 
     <div id="inapp-hint" class="hint hidden">
       <strong>Hinweis:</strong> Du bist gerade in einem In-App-Browser.
-      Falls der Knopf nicht klappt: tippe oben rechts auf die drei Punkte
-      und wähle <strong>„Im Browser öffnen"</strong>.
+      Tippe oben rechts auf die <strong>drei Punkte ···</strong>
+      und wähle <strong>„Im Browser öffnen"</strong>. Oder such im App Store einfach nach <strong>Kopfkiste</strong>.
       <a class="btn alt" id="safari-btn" href="#" style="margin-top:12px">In Safari öffnen</a>
     </div>
 
@@ -107,19 +107,11 @@
     if (isInApp) document.getElementById('inapp-hint').classList.remove('hidden');
     // Versuch, aus TikTok/Instagram direkt in Safari zu springen (iOS 17+). Klappt nicht in jeder App.
     var safariBtn = document.getElementById('safari-btn');
-    if (isIOS && isInApp) safariBtn.href = 'x-safari-' + window.location.href;
-    else safariBtn.classList.add('hidden');
+    if (!(isAndroid && isInApp)) safariBtn.classList.add('hidden');
+    else safariBtn.textContent = 'Im Browser öffnen';
 
-    // Aus TikTok/Instagram automatisch in den richtigen Browser springen (einmal pro Aufruf).
-    // iPhone: Safari (x-safari-https, iOS 17+). Android: Chrome per intent.
-    // Klappt es nicht, bleibt die Seite mit Hinweis und Knöpfen stehen.
-    if (isInApp && !/[?&]raus=1/.test(window.location.search)) {
-      var ziel = window.location.href + (window.location.search ? '&' : '?') + 'raus=1';
-      setTimeout(function () {
-        if (isIOS) window.location.href = 'x-safari-' + ziel;
-        else if (isAndroid) window.location.href = 'intent://' + ziel.replace(/^https?:\/\//, '') + '#Intent;scheme=https;action=android.intent.action.VIEW;end';
-      }, 300);
-    }
+    // Android in TikTok/Instagram: Knopf öffnet Chrome (iPhone: Safari-Sprung zeigt in TikTok "Aktion kann nicht ausgeführt werden", Raoul 04.12.)
+    if (isAndroid && isInApp) safariBtn.href = 'intent://' + window.location.href.replace(/^https?:\/\//, '') + '#Intent;scheme=https;action=android.intent.action.VIEW;end';
     if (!isInApp && isIOS) setTimeout(openIOS, 350);
   </script>
 </body>
