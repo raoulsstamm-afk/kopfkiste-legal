@@ -109,6 +109,17 @@
     var safariBtn = document.getElementById('safari-btn');
     if (isIOS && isInApp) safariBtn.href = 'x-safari-' + window.location.href;
     else safariBtn.classList.add('hidden');
+
+    // Aus TikTok/Instagram automatisch in den richtigen Browser springen (einmal pro Aufruf).
+    // iPhone: Safari (x-safari-https, iOS 17+). Android: Chrome per intent.
+    // Klappt es nicht, bleibt die Seite mit Hinweis und Knöpfen stehen.
+    if (isInApp && !/[?&]raus=1/.test(window.location.search)) {
+      var ziel = window.location.href + (window.location.search ? '&' : '?') + 'raus=1';
+      setTimeout(function () {
+        if (isIOS) window.location.href = 'x-safari-' + ziel;
+        else if (isAndroid) window.location.href = 'intent://' + ziel.replace(/^https?:\/\//, '') + '#Intent;scheme=https;action=android.intent.action.VIEW;end';
+      }, 300);
+    }
     if (!isInApp && isIOS) setTimeout(openIOS, 350);
   </script>
 </body>
