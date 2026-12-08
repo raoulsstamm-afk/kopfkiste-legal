@@ -47,26 +47,26 @@
 <body>
   <div class="box">
     <img src="app-icon.png" alt="Kopfkiste" class="app-icon">
-    <h1>Kopfkiste</h1>
-    <p>Alles aus dem Kopf. Schritt für Schritt auf einen Plan.</p>
+    <h1 id="t-name">Kopfkiste</h1>
+    <p id="t-claim">Alles aus dem Kopf. Schritt für Schritt auf einen Plan.</p>
 
     <div id="inapp-hint" class="hint hidden">
-      <strong>Hinweis:</strong> Du bist gerade in einem In-App-Browser.
+      <span id="t-inapp"><strong>Hinweis:</strong> Du bist gerade in einem In-App-Browser.
       Tippe oben rechts auf die <strong>drei Punkte ···</strong>
-      und wähle <strong>„Im Browser öffnen"</strong>. Oder such im App Store einfach nach <strong>Kopfkiste</strong>.
+      und wähle <strong>„Im Browser öffnen"</strong>. Oder such im App Store einfach nach <strong>Kopfkiste</strong>.</span>
       <a class="btn alt" id="safari-btn" href="#" style="margin-top:12px">In Safari öffnen</a>
     </div>
 
-    <a class="btn" id="ios-btn" href="https://apps.apple.com/de/app/id6833911072" onclick="return openIOS()">Im App Store laden</a>
+    <a class="btn" id="ios-btn" href="https://apps.apple.com/app/id6833911072" onclick="return openIOS()">Im App Store laden</a>
     <a class="btn alt" id="android-btn" href="mailto:aurorealis.apps@gmail.com?subject=Kopfkiste%20Android%20Warteliste&amp;body=Bitte%20sag%20mir%20Bescheid%2C%20sobald%20Kopfkiste%20im%20Play%20Store%20ist.">Android: Sag mir Bescheid</a>
     <div id="android-info" class="hint hidden">
-      <strong>Android kommt in wenigen Tagen.</strong> Kopfkiste wartet gerade auf die Freigabe von Google.
-      Tipp auf den Knopf oben und schick die Mail ab, dann sagen wir dir einmal Bescheid, sobald sie im Play Store ist.
+      <span id="t-android"><strong>Android kommt in wenigen Tagen.</strong> Kopfkiste wartet gerade auf die Freigabe von Google.
+      Tipp auf den Knopf oben und schick die Mail ab, dann sagen wir dir einmal Bescheid, sobald sie im Play Store ist.</span>
     </div>
 
     <p class="small">
-      Fragen? Schreib uns an <a href="mailto:aurorealis.apps@gmail.com">aurorealis.apps@gmail.com</a><br>
-      <a href="support.html">Support</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="nutzungsbedingungen.html">Nutzungsbedingungen</a>
+      <span id="t-fragen">Fragen? Schreib uns an</span> <a href="mailto:aurorealis.apps@gmail.com">aurorealis.apps@gmail.com</a><br>
+      <a id="l-support" href="support.html">Support</a> · <a id="l-privacy" href="datenschutz.html">Datenschutz</a> · <a id="l-terms" href="nutzungsbedingungen.html">Nutzungsbedingungen</a>
     </p>
   </div>
 
@@ -81,8 +81,41 @@
     var isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
     var isAndroid = /android/i.test(ua);
     var isInApp = /BytedanceWebview|TikTok|musical_ly|Bytedance|Instagram|FBAN|FBAV/i.test(ua);
-    var IOS_SCHEME = 'itms-apps://itunes.apple.com/de/app/id' + APP_STORE_ID;
-    var IOS_HTTPS  = 'https://apps.apple.com/de/app/id' + APP_STORE_ID;
+    // Sprache: ?lang=en|es (Links der EN/ES-Kanäle), sonst Browsersprache, sonst Deutsch.
+    var q = (location.search.match(/[?&]lang=(de|en|es)/) || [])[1];
+    var LANG = q || ((navigator.language || 'de').slice(0, 2) === 'en' ? 'en' : (navigator.language || '').slice(0, 2) === 'es' ? 'es' : 'de');
+    var TX = {
+      en: { name: 'Headbox', claim: 'Get it all out of your head. Step by step into a plan.', ios: 'Get it on the App Store', androidWait: 'Android: let me know', playBtn: 'Get it on Google Play',
+        inapp: '<strong>Tip:</strong> You are in an in-app browser. Tap the <strong>three dots ···</strong> at the top right and choose <strong>“Open in browser”</strong>. Or just search for <strong>Headbox</strong> in the App Store.',
+        android: '<strong>Android is coming in a few days.</strong> Headbox is waiting for Google to approve it. Tap the button above and send the email, and we will tell you once it is on Google Play.',
+        mail: 'mailto:aurorealis.apps@gmail.com?subject=Headbox%20Android%20waitlist&body=Please%20let%20me%20know%20when%20Headbox%20is%20on%20Google%20Play.',
+        fragen: 'Questions? Write to us at', support: 'support-en.html', privacy: 'privacy-en.html', terms: 'terms-en.html', lp: 'Privacy', lt: 'Terms', browser: 'Open in browser' },
+      es: { name: 'Cajita Mental', claim: 'Sácalo todo de la cabeza. Paso a paso, a un plan.', ios: 'Descárgala en el App Store', androidWait: 'Android: avísame', playBtn: 'Descárgala en Google Play',
+        inapp: '<strong>Consejo:</strong> Estás en un navegador dentro de una app. Toca los <strong>tres puntos ···</strong> arriba a la derecha y elige <strong>«Abrir en el navegador»</strong>. O busca <strong>Cajita Mental</strong> en el App Store.',
+        android: '<strong>Android llega en pocos días.</strong> Cajita Mental está esperando la aprobación de Google. Toca el botón de arriba y envía el correo, y te avisaremos cuando esté en Google Play.',
+        mail: 'mailto:aurorealis.apps@gmail.com?subject=Cajita%20Mental%20Android&body=Av%C3%ADsame%20cuando%20Cajita%20Mental%20est%C3%A9%20en%20Google%20Play.',
+        fragen: '¿Preguntas? Escríbenos a', support: 'support-es.html', privacy: 'privacy-es.html', terms: 'terms-es.html', lp: 'Privacidad', lt: 'Condiciones', browser: 'Abrir en el navegador' }
+    }[LANG];
+    if (TX) {
+      document.documentElement.lang = LANG;
+      document.title = TX.name;
+      document.getElementById('t-name').textContent = TX.name;
+      document.querySelector('.app-icon').alt = TX.name;
+      document.getElementById('t-claim').textContent = TX.claim;
+      document.getElementById('ios-btn').textContent = TX.ios;
+      document.getElementById('android-btn').textContent = TX.androidWait;
+      document.getElementById('android-btn').href = TX.mail;
+      document.getElementById('t-inapp').innerHTML = TX.inapp;
+      document.getElementById('t-android').innerHTML = TX.android;
+      document.getElementById('t-fragen').textContent = TX.fragen;
+      document.getElementById('l-support').href = TX.support;
+      document.getElementById('l-privacy').href = TX.privacy; document.getElementById('l-privacy').textContent = TX.lp;
+      document.getElementById('l-terms').href = TX.terms; document.getElementById('l-terms').textContent = TX.lt;
+    }
+    // Ohne Ländercode öffnet der App Store im eigenen Land des Nutzers.
+    var IOS_SCHEME = 'itms-apps://apps.apple.com/app/id' + APP_STORE_ID;
+    var IOS_HTTPS  = 'https://apps.apple.com/app/id' + APP_STORE_ID;
+    document.getElementById('ios-btn').href = IOS_HTTPS;
 
     function openIOS() {
       if (!isIOS) { window.location.href = IOS_HTTPS; return false; }
@@ -93,7 +126,7 @@
 
     var androidBtn = document.getElementById('android-btn');
     if (PLAY_LIVE) {
-      androidBtn.textContent = 'Im Play Store laden';
+      androidBtn.textContent = TX ? TX.playBtn : 'Im Play Store laden';
       androidBtn.href = PLAY_HTTPS;
       androidBtn.onclick = function () { if (isAndroid) { window.location.href = PLAY_INTENT; return false; } return true; };
     }
@@ -108,7 +141,7 @@
     // Versuch, aus TikTok/Instagram direkt in Safari zu springen (iOS 17+). Klappt nicht in jeder App.
     var safariBtn = document.getElementById('safari-btn');
     if (!(isAndroid && isInApp)) safariBtn.classList.add('hidden');
-    else safariBtn.textContent = 'Im Browser öffnen';
+    else safariBtn.textContent = TX ? TX.browser : 'Im Browser öffnen';
 
     // Android in TikTok/Instagram: Knopf öffnet Chrome (iPhone: Safari-Sprung zeigt in TikTok "Aktion kann nicht ausgeführt werden", Raoul 04.12.)
     if (isAndroid && isInApp) safariBtn.href = 'intent://' + window.location.href.replace(/^https?:\/\//, '') + '#Intent;scheme=https;action=android.intent.action.VIEW;end';
