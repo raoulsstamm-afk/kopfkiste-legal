@@ -94,7 +94,7 @@
         inapp: '<strong>Consejo:</strong> Estás en un navegador dentro de una app. Toca los <strong>tres puntos ···</strong> arriba a la derecha y elige <strong>«Abrir en el navegador»</strong>. O busca <strong>Cajita Mental</strong> en el App Store.',
         android: '<strong>Android llega en pocos días.</strong> Cajita Mental está esperando la aprobación de Google. Toca el botón de arriba y envía el correo, y te avisaremos cuando esté en Google Play.',
         mail: 'mailto:aurorealis.apps@gmail.com?subject=Cajita%20Mental%20Android&body=Av%C3%ADsame%20cuando%20Cajita%20Mental%20est%C3%A9%20en%20Google%20Play.',
-        fragen: '¿Preguntas? Escríbenos a', support: 'support-es.html', privacy: 'privacy-es.html', terms: 'terms-es.html', lp: 'Privacidad', lt: 'Condiciones', browser: 'Abrir en el navegador' }
+        fragen: '¿Preguntas? Escríbenos a', support: 'support-es.html', privacy: 'privacy-es.html', terms: 'terms-es.html', lp: 'Privacidad', lt: 'Condiciones', ls: 'Soporte', browser: 'Abrir en el navegador' }
     }[LANG];
     if (TX) {
       document.documentElement.lang = LANG;
@@ -108,7 +108,7 @@
       document.getElementById('t-inapp').innerHTML = TX.inapp;
       document.getElementById('t-android').innerHTML = TX.android;
       document.getElementById('t-fragen').textContent = TX.fragen;
-      document.getElementById('l-support').href = TX.support;
+      document.getElementById('l-support').href = TX.support; if (TX.ls) document.getElementById('l-support').textContent = TX.ls;
       document.getElementById('l-privacy').href = TX.privacy; document.getElementById('l-privacy').textContent = TX.lp;
       document.getElementById('l-terms').href = TX.terms; document.getElementById('l-terms').textContent = TX.lt;
     }
