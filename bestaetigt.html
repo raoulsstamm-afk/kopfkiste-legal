@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kopfkiste</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #FFF8ED; color: #55483F; font-family: -apple-system, system-ui, sans-serif; text-align: center; }
+  main { padding: 32px; max-width: 420px; }
+  img { width: 96px; height: 96px; border-radius: 22px; }
+  h1 { font-size: 26px; margin: 20px 0 8px; }
+  p { font-size: 17px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<main>
+  <img src="app-icon.png" alt="">
+  <h1 id="t">Danke, du bist dabei!</h1>
+  <p id="p">Dein Monster-Profil ist auf dem Weg in dein Postfach.</p>
+</main>
+<script>
+  var l = new URLSearchParams(location.search).get('sprache');
+  var T = { en: ['Thanks, you’re in!', 'Your monster profile is on its way to your inbox.', 'en'], es: ['¡Gracias, ya estás dentro!', 'Tu perfil de monstruo va camino de tu bandeja de entrada.', 'es'] };
+  if (T[l]) { document.getElementById('t').textContent = T[l][0]; document.getElementById('p').textContent = T[l][1]; document.documentElement.lang = T[l][2]; }
+</script>
+</body>
+</html>
