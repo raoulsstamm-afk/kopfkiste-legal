@@ -10,18 +10,20 @@
   img { width: 96px; height: 96px; border-radius: 22px; }
   h1 { font-size: 26px; margin: 20px 0 8px; }
   p { font-size: 17px; line-height: 1.5; }
+  a.k { display: inline-block; margin-top: 16px; padding: 16px 28px; border-radius: 999px; background: #F2876B; color: #fff; font-weight: 700; font-size: 17px; text-decoration: none; }
 </style>
 </head>
 <body>
 <main>
   <img src="app-icon.png" alt="">
   <h1 id="t">Danke, du bist dabei!</h1>
-  <p id="p">Dein Monster-Profil ist auf dem Weg in dein Postfach.</p>
+  <p id="p">Dein 14-Tage-Plan ist in der App freigeschaltet.</p>
+  <a class="k" id="k" href="kopfkiste://plan">Plan öffnen</a>
 </main>
 <script>
   var l = new URLSearchParams(location.search).get('sprache');
-  var T = { en: ['Thanks, you’re in!', 'Your monster profile is on its way to your inbox.', 'en'], es: ['¡Gracias, ya estás dentro!', 'Tu perfil de monstruo va camino de tu bandeja de entrada.', 'es'] };
-  if (T[l]) { document.getElementById('t').textContent = T[l][0]; document.getElementById('p').textContent = T[l][1]; document.documentElement.lang = T[l][2]; }
+  var T = { en: ['Thanks, you’re in!', 'Your 14-day plan is unlocked in the app.', 'en', 'Open plan'], es: ['¡Gracias, ya estás dentro!', 'Tu plan de 14 días está desbloqueado en la app.', 'es', 'Abrir plan'] };
+  if (T[l]) { document.getElementById('t').textContent = T[l][0]; document.getElementById('p').textContent = T[l][1]; document.documentElement.lang = T[l][2]; document.getElementById('k').textContent = T[l][3]; }
 </script>
 </body>
 </html>
