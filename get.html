@@ -72,7 +72,7 @@
 
   <script>
     // Sobald Google Kopfkiste freigibt: PLAY_LIVE auf true setzen. Dann landen Android-Handys automatisch im Play Store.
-    var PLAY_LIVE = false; // 04.12. 22:4x: Produktion bei Google in Prüfung, nach Freigabe wieder true
+    var PLAY_LIVE = true; // 13.12.2026: Kopfkiste live im Play Store (DE/AT/CH). EN/ES weiter Warteliste, siehe unten.
     var APP_STORE_ID = '6833911072';
     var PLAY_ID = 'com.raoulstamm.kopfkiste';
     var PLAY_HTTPS = 'https://play.google.com/store/apps/details?id=' + PLAY_ID;
@@ -111,6 +111,8 @@
       document.getElementById('l-privacy').href = TX.privacy; document.getElementById('l-privacy').textContent = TX.lp;
       document.getElementById('l-terms').href = TX.terms; document.getElementById('l-terms').textContent = TX.lt;
     }
+    // Play-Store-Freigabe gilt bisher nur für DE/AT/CH: Headbox/Cajita Mental behalten die Warteliste.
+    if (LANG !== 'de') PLAY_LIVE = false;
     // Ohne Ländercode öffnet der App Store im eigenen Land des Nutzers.
     var IOS_SCHEME = 'itms-apps://apps.apple.com/app/id' + APP_STORE_ID;
     var IOS_HTTPS  = 'https://apps.apple.com/app/id' + APP_STORE_ID;
